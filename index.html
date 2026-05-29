@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>April 2026 Current Affairs Mock Test | INDOLOGUS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap');
+
+  :root {
+    --navy: #0d1b2a;
+    --navy2: #1b2d42;
+    --accent: #f0a500;
+    --accent2: #e07b00;
+    --blue: #1a6faf;
+    --blue2: #0e4d7a;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --card: #ffffff;
+    --bg: #f1f5f9;
+    --header: #0d1b2a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--header);
+    color: #fff;
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+  }
+  .header-logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+  .header-logo span { color: #fff; }
+  .header-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+  }
+  .header-timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(240,165,0,0.15);
+    border: 1px solid rgba(240,165,0,0.4);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ── LAYOUT ── */
+  .main-layout {
+    display: flex;
+    flex: 1;
+    gap: 0;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 20px 16px 80px;
+    gap: 20px;
+  }
+
+  /* ── SCOREBOARD PANEL ── */
+  .scoreboard {
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 76px;
+    align-self: flex-start;
+  }
+  .score-card {
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border: 1px solid var(--border);
+  }
+  .score-card-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .score-table { width: 100%; border-collapse: collapse; }
+  .score-table tr { border-bottom: 1px solid #f1f5f9; }
+  .score-table tr:last-child { border-bottom: none; }
+  .score-table td {
+    padding: 9px 16px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .score-table td:last-child { text-align: right; }
+  .badge {
+    display: inline-block;
+    min-width: 28px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .badge-total   { background: #e2e8f0; color: #334155; }
+  .badge-attempted { background: #dbeafe; color: #1d4ed8; }
+  .badge-correct { background: var(--green-light); color: var(--green); }
+  .badge-incorrect { background: var(--red-light); color: var(--red); }
+  .badge-remaining { background: #fef9c3; color: #92400e; }
+
+  /* Progress bar */
+  .progress-wrap { padding: 10px 16px 14px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar-bg {
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  /* Question Navigator */
+  .qnav-card {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    overflow: hidden;
+  }
+  .qnav-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .qnav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    padding: 12px;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+  .qnav-btn {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qnav-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .qnav-btn.current { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .qnav-btn.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .qnav-btn.incorrect { border-color: var(--red); background: var(--red-light); color: var(--red); }
+
+  /* Legend */
+  .legend { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px 12px; border-top: 1px solid #f1f5f9; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+  /* ── MAIN QUESTION AREA ── */
+  .question-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Exam info bar */
+  .exam-bar {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .exam-bar-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+  }
+  .exam-bar-meta {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Category chip */
+  .q-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, #1a6faf22, #1a6faf11);
+    border: 1px solid #1a6faf44;
+    color: var(--blue);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 28px 32px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    flex: 1;
+  }
+  .q-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .q-number {
+    background: var(--navy);
+    color: var(--accent);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .q-hindi {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* Options */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  @media (max-width: 680px) { .options-grid { grid-template-columns: 1fr; } }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    border-radius: 9px;
+    border: 2px solid var(--border);
+    background: #fafbfc;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.18s;
+    position: relative;
+    overflow: hidden;
+  }
+  .option-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.18s;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: #eff6ff;
+    color: var(--blue2);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(26,111,175,0.12);
+  }
+  .option-btn:disabled { cursor: not-allowed; }
+
+  .option-key {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .option-btn:hover:not(:disabled) .option-key { background: var(--blue); }
+
+  /* Correct state */
+  .option-btn.correct-opt {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: var(--green);
+    animation: popIn 0.3s ease;
+  }
+  .option-btn.correct-opt .option-key { background: var(--green); }
+
+  /* Incorrect state */
+  .option-btn.incorrect-opt {
+    border-color: var(--red);
+    background: var(--red-light);
+    color: var(--red);
+    animation: shake 0.35s ease;
+  }
+  .option-btn.incorrect-opt .option-key { background: var(--red); }
+
+  .result-icon {
+    margin-left: auto;
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Explanation box */
+  .explanation-box {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border: 1px solid #7dd3fc;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.83rem;
+    color: #0c4a6e;
+    line-height: 1.6;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .explanation-box.show { display: block; }
+  .explanation-box strong { font-weight: 700; color: #075985; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn { 0% { transform: scale(0.96); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%,60% { transform: translateX(-5px); }
+    40%,80% { transform: translateX(5px); }
+  }
+
+  /* ── NAVIGATION ── */
+  .nav-bar {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: 2px solid var(--navy);
+    background: var(--navy);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.3px;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--blue2); border-color: var(--blue2); transform: translateY(-1px); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+  .nav-btn.primary:hover:not(:disabled) { background: var(--accent2); border-color: var(--accent2); }
+
+  .q-counter-pill {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── RESULTS SCREEN ── */
+  .results-screen {
+    display: none;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 40px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+    text-align: center;
+    flex: 1;
+    animation: fadeIn 0.5s ease;
+  }
+  .results-screen.show { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .result-score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(var(--green) calc(var(--pct) * 3.6deg), #e2e8f0 0deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .result-score-inner {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .result-pct {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1;
+  }
+  .result-pct-label { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+  .result-title { font-family: 'Rajdhani', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--navy); }
+  .result-stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .result-stat {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 14px 22px;
+    text-align: center;
+    border: 1px solid var(--border);
+    min-width: 100px;
+  }
+  .result-stat-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .result-stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .restart-btn {
+    padding: 12px 32px;
+    border-radius: 9px;
+    border: none;
+    background: var(--navy);
+    color: var(--accent);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .restart-btn:hover { background: var(--blue2); color: #fff; transform: translateY(-2px); }
+
+  /* ── VISITOR COUNTER ── */
+  .visitor-badge {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 24px;
+    padding: 7px 14px 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    z-index: 200;
+    border: 1.5px solid rgba(240,165,0,0.3);
+    cursor: default;
+    letter-spacing: 0.3px;
+  }
+  .visitor-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.8s ease infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.7; }
+  }
+  .visitor-count { color: var(--accent); font-family: 'Rajdhani', sans-serif; font-size: 0.9rem; }
+
+  /* Responsive tweaks */
+  @media (max-width: 900px) {
+    .scoreboard { display: none; }
+    .main-layout { padding: 12px 10px 70px; }
+    .question-card { padding: 20px 18px; }
+  }
+  @media (max-width: 600px) {
+    .q-text { font-size: 0.95rem; }
+    .option-btn { font-size: 0.82rem; padding: 11px 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo">INDO<span>LOGUS</span></div>
+  <div class="header-title">APRIL 2026 | CURRENT AFFAIRS MOCK TEST</div>
+  <div class="header-timer" id="timerDisplay">⏱ 00:00</div>
+</header>
+
+<div class="main-layout">
+
+  <!-- SCOREBOARD PANEL -->
+  <aside class="scoreboard">
+    <div class="score-card">
+      <div class="score-card-header">📊 Live Score</div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progress</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+      <table class="score-table">
+        <tr><td>Total Questions</td><td><span class="badge badge-total" id="sTotal">0</span></td></tr>
+        <tr><td>Attempted</td><td><span class="badge badge-attempted" id="sAttempted">0</span></td></tr>
+        <tr><td>✔ Correct</td><td><span class="badge badge-correct" id="sCorrect">0</span></td></tr>
+        <tr><td>✘ Incorrect</td><td><span class="badge badge-incorrect" id="sIncorrect">0</span></td></tr>
+        <tr><td>Remaining</td><td><span class="badge badge-remaining" id="sRemaining">0</span></td></tr>
+      </table>
+    </div>
+
+    <div class="qnav-card">
+      <div class="qnav-header">📋 Question Panel</div>
+      <div class="qnav-grid" id="qnavGrid"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#1a6faf"></div> Current</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#dcfce7;border:1px solid #16a34a"></div> Correct</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#fee2e2;border:1px solid #dc2626"></div> Incorrect</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e2e8f0"></div> Not Visited</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- QUESTION AREA -->
+  <main class="question-area">
+    <div class="exam-bar">
+      <div class="exam-bar-title">Current Affairs Practice Test — April 2026</div>
+      <div class="exam-bar-meta">SSC | Bank | UPSC | NDA | BPSC | Group D</div>
+    </div>
+
+    <!-- Questions wrapper -->
+    <div id="questionWrapper"></div>
+
+    <!-- Navigation bar -->
+    <div class="nav-bar" id="navBar">
+      <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>◀ Previous</button>
+      <div class="q-counter-pill" id="qCounterPill">Q 1 / 60</div>
+      <button class="nav-btn primary" id="nextBtn" onclick="navigate(1)">Next ▶</button>
+    </div>
+
+    <!-- Results screen -->
+    <div class="results-screen" id="resultsScreen">
+      <div class="result-title">🎉 Test Completed!</div>
+      <div class="result-score-circle" id="scoreCircle">
+        <div class="result-score-inner">
+          <div class="result-pct" id="resultPct">0%</div>
+          <div class="result-pct-label">Score</div>
+        </div>
+      </div>
+      <div class="result-stats">
+        <div class="result-stat"><div class="result-stat-num" id="rTotal" style="color:#334155">0</div><div class="result-stat-label">Total</div></div>
+        <div class="result-stat"><div class="result-stat-num" id="rCorrect" style="color:#16a34a">0</div><div class="result-stat-label">Correct</div></div>
+        <div class="result-stat"><div class="result-stat-num" id="rIncorrect" style="color:#dc2626">0</div><div class="result-stat-label">Incorrect</div></div>
+        <div class="result-stat"><div class="result-stat-num" id="rSkipped" style="color:#92400e">0</div><div class="result-stat-label">Skipped</div></div>
+      </div>
+      <button class="restart-btn" onclick="restartTest()">↺ RESTART TEST</button>
+    </div>
+  </main>
+</div>
+
+<!-- VISITOR COUNTER -->
+<div class="visitor-badge" id="visitorBadge" title="Total Visitors">
+  <div class="visitor-dot"></div>
+  <span>Visitors:</span>
+  <span class="visitor-count" id="visitorCount">...</span>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   QUESTION BANK — April 2026 Current Affairs
+══════════════════════════════════════════ */
+const questions = [
+  { q: "Who has been appointed as the new Chief of Defence Staff (CDS)?", h: "नए 'चीफ ऑफ डिफेंस स्टाफ' के रूप में किसे नियुक्त किया गया है?", opts: ["N. S. Raja Subramani","Anil Chauhan","Upendra Dwivedi","Krishna Swaminathan"], ans: 0, cat: "Appointment", exp: "Lt General N. S. Raja Subramani became the 3rd CDS of India, replacing General Anil Chauhan. The CDS position was announced by PM Modi on 15 August 2019. First CDS: General Bipin Rawat." },
+  { q: "Who has been appointed as Vice Chairman of NITI Aayog?", h: "नीति आयोग के उपाध्यक्ष के रूप में किसे नियुक्त किया गया है?", opts: ["Suman Bery","B.V.R. Subrahmanyam","Nidhi Chhibber","Ashok Kumar Lahiri"], ans: 3, cat: "Appointment", exp: "Ashok Kumar Lahiri was appointed as Vice Chairman of NITI Aayog. NITI Aayog was founded on 1 Jan 2015, replacing the Planning Commission. Chairman: PM Modi; CEO: Nidhi Chhibber." },
+  { q: "Who received the Prof. M.S. Swaminathan Award 2026?", h: "प्रो. एम.एस. स्वामीनाथन पुरस्कार 2026 किसे मिला?", opts: ["Dr. Ch. Srinivasa Rao","Rattan Lal","M. S. Swaminathan","Ashok Gulati"], ans: 0, cat: "Award", exp: "Dr. Ch. Srinivasa Rao received the prestigious 9th Prof. M.S. Swaminathan Award. M.S. Swaminathan was the Father of the Green Revolution in India and received Bharat Ratna in 2024." },
+  { q: "Who won the Laureus Sportsman of the Year Award 2026?", h: "लॉरियस स्पोर्ट्समैन ऑफ द ईयर अवार्ड 2026 किसने जीता?", opts: ["Novak Djokovic","Lionel Messi","Carlos Alcaraz","Virat Kohli"], ans: 2, cat: "Award", exp: "Carlos Alcaraz (Spanish Tennis Player) won the Laureus Sportsman of the Year 2026 at the event held in Madrid, Spain. Sportswoman of the Year: Aryna Sabalenka. Lifetime Achievement: Nadia Comăneci." },
+  { q: "What is the name of India's 3rd Nuclear-powered Ballistic Missile Submarine?", h: "भारत की तीसरी परमाणु पनडुब्बी का नाम क्या है?", opts: ["INS Virat","INS Arighaat","INS Aridaman","INS Vikrant"], ans: 2, cat: "Defence", exp: "INS Aridaman is India's 3rd Nuclear-powered Ballistic Missile Submarine. It was developed under the Advanced Technology Vessel (ATV) Project at Vishakhapatnam and features 8 VLS tubes. First: INS Arihant (2016), Second: INS Arighaat (2024)." },
+  { q: "What is the name of India's First Approved Dengue Vaccine?", h: "भारत के पहले स्वीकृत डेंगू वैक्सीन का नाम क्या है?", opts: ["Covaxin","Mosquirix","Dengvaxia","Qdenga"], ans: 3, cat: "Sci-Tech", exp: "Qdenga (TAK-003) is India's First Approved Dengue Vaccine, developed by Takeda Pharmaceutical and approved by DCGI. Dengue is caused by the Aedes Aegypti Mosquito." },
+  { q: "Recently, which country left OPEC and OPEC+?", h: "हाल ही में किस देश ने ओपेक और ओपेक+ को छोड़ दिया?", opts: ["Brazil","Argentina","Mexico","UAE"], ans: 3, cat: "International", exp: "UAE left OPEC and OPEC+. After UAE's exit, OPEC now has 11 members. OPEC was founded in 1960, headquartered in Vienna, Austria. OPEC+ was founded in 2016 with 21 members." },
+  { q: "Which state became the Overall Champion of Khelo India Tribal Games 2026?", h: "खेलो इंडिया ट्राइबल गेम्स 2026 का ओवरऑल चैंपियन कौन सा राज्य बना?", opts: ["Odisha","Jharkhand","Chhattisgarh","Karnataka"], ans: 3, cat: "Sports", exp: "Karnataka won the 1st Khelo India Tribal Games 2026 with 23 Gold, 8 Silver, 7 Bronze = 38 total medals. Host: Chhattisgarh. Mascot: 'Morveer' (Our Bravery). Odisha stood 2nd, Jharkhand 3rd." },
+  { q: "Phase 1 of Census 2027 started from which date?", h: "जनगणना 2027 का चरण 1 किस तारीख से शुरू हुआ?", opts: ["1 January 2026","1 April 2026","1 July 2026","1 March 2027"], ans: 1, cat: "Census 2027", exp: "Census 2027 Phase 1 (House Listing Phase) started from 1st April 2026. Phase 2 (Population Enumeration): 1st Feb 2027. It is India's first fully digital census, the 16th census overall." },
+  { q: "Shekha Jheel Bird Sanctuary is located in which state?", h: "शेखा झील पक्षी अभयारण्य किस राज्य में स्थित है?", opts: ["Tamil Nadu","Bihar","Rajasthan","Uttar Pradesh"], ans: 3, cat: "Environment", exp: "Shekha Jheel Bird Sanctuary is India's 99th Ramsar Site, located in Aligarh, Uttar Pradesh. UP now has 12 Ramsar Sites — maximum after Tamil Nadu (20). Ramsar Convention was signed on 2 Feb 1971 in Ramsar, Iran." },
+  { q: "Who became the 24th Chief Minister of Bihar in 2026?", h: "2026 में बिहार के 24वें मुख्यमंत्री कौन बने?", opts: ["Nitish Kumar","Tejashwi Yadav","Vijay Sinha","Samrat Choudhary"], ans: 3, cat: "Appointment", exp: "Samrat Choudhary became the 24th CM of Bihar — the first BJP leader to become Bihar CM. Nitish Kumar became a Rajya Sabha member." },
+  { q: "Who was appointed Brand Ambassador for Census 2027?", h: "जनगणना 2027 के लिए ब्रांड एंबेसडर किसे नियुक्त किया गया था?", opts: ["Sudarshan Pattnaik","Raghurajpur Moharana","Anish Kapoor","Jatin Das"], ans: 0, cat: "Appointment", exp: "Sudarshan Pattnaik, the famous Sand Artist from Odisha, was appointed as Brand Ambassador for Census 2027. Census Mascots: 'Pragati' (Female) and 'Vikas' (Male)." },
+  { q: "Artemis 2 Mission has been launched by which Space Agency?", h: "आर्टेमिस 2 मिशन किस अंतरिक्ष एजेंसी द्वारा लॉन्च किया गया है?", opts: ["ISRO","ESA","JAXA","NASA"], ans: 3, cat: "Space", exp: "Artemis 2 is a crewed Lunar Mission by NASA, launched on 1 April 2026 using the Orion spacecraft. Crew: Reid Wiseman, Victor Glover (1st Black Man for Artemis), Christina Koch, Jeremy Hansen." },
+  { q: "India's First Prototype Fast Breeder Reactor (PFBR) is located in which state?", h: "भारत का पहला फास्ट ब्रीडर रिएक्टर किस राज्य में है?", opts: ["Karnataka","Maharashtra","Tamil Nadu","Gujarat"], ans: 2, cat: "Sci-Tech", exp: "India's 1st indigenous Fast Breeder Reactor (FBR) is at Kalpakkam, Tamil Nadu. Technology developed by IGCAR; constructed by BHAVINI." },
+  { q: "Which ministry launched the 'Vishwa Sutra' initiative?", h: "किस मंत्रालय ने 'विश्व सूत्र' पहल शुरू की?", opts: ["Ministry of Culture","Ministry of Textiles","Ministry of MSME","Ministry of Commerce"], ans: 1, cat: "Central Scheme", exp: "'Vishwa Sutra – Weaves of India for the World' was launched by the Ministry of Textiles, developed by NIFT. Its aim is to promote Indian handlooms globally." },
+  { q: "Under CAPF Act 2026, what percentage of DG posts are reserved for IPS officers?", h: "CAPF एक्ट 2026 के तहत DG पदों पर IPS अधिकारियों की कितनी % आरक्षण है?", opts: ["100%","67%","50%","25%"], ans: 0, cat: "Bill", exp: "Under CAPF Act 2026, 100% of Special DG and DG posts are reserved for IPS officers. IG: 50%, Addl DG: 67%, DG: 100%. Covers BSF, CRPF, CISF, ITBP, SSB." },
+  { q: "'Arogya Van' initiative was launched by which organization?", h: "आरोग्य वन पहल किस संगठन द्वारा शुरू की गई?", opts: ["NHAI","MoEFCC","NITI Aayog","ICAR"], ans: 0, cat: "Central Scheme", exp: "NHAI (National Highways Authority of India) launched the 'Arogya Van' initiative to plant medicinal trees like Neem, Amla, Imli, Jamun, Lemon along National Highways." },
+  { q: "Who is the author of the book 'Tides of Time'?", h: "'टाइड्स ऑफ टाइम' पुस्तक के लेखक कौन हैं?", opts: ["Sudha Murty","Shashi Tharoor","Ramachandra Guha","Amish Tripathi"], ans: 0, cat: "Book", exp: "Sudha Murty wrote 'Tides of Time: Bharat's History through Murals in Parliament'. It was unveiled by Vice President C. P. Radhakrishnan." },
+  { q: "Uchral Nyam-Osor became Prime Minister of which country?", h: "उचराल न्याम-ओसोर किस देश के प्रधान मंत्री बने?", opts: ["Kazakhstan","Uzbekistan","Mongolia","Kyrgyzstan"], ans: 2, cat: "International", exp: "Uchral Nyam-Osor became the Prime Minister of Mongolia. Capital: Ulaanbaatar. Fun fact: Lake Baikal (World's Deepest Lake) is near Mongolia's borders." },
+  { q: "Min Aung Hlaing has become President of which country?", h: "मिन आंग ह्लाइंग किस देश के राष्ट्रपति बने हैं?", opts: ["Thailand","Myanmar","Vietnam","Laos"], ans: 1, cat: "International", exp: "Min Aung Hlaing became the President of Myanmar. Capital: Naypyidaw. Currency: Kyat." },
+  { q: "Jan Vishwas (Amendment) Bill, 2026 is related to what?", h: "जन विश्वास संशोधन विधेयक 2026 किससे संबंधित है?", opts: ["Decriminalisation of Minor Offences","Tax Increase","Defense Reforms","Education Policy"], ans: 0, cat: "Bill", exp: "Jan Vishwas (Amendment of Provisions) Bill 2026 was passed by both Lok Sabha and Rajya Sabha. It amended 784 provisions of 79 Central Acts to decriminalise minor offences by removing criminal punishment for small violations." },
+  { q: "'Malwan' belongs to which type of vessel?", h: "'मालवान' किस प्रकार के जहाज से संबंधित है?", opts: ["Destroyer","ASW Shallow Water Craft","Submarine","Aircraft Carrier"], ans: 1, cat: "Defence", exp: "INS Malwan is India's 2nd of Eight Indigenous Anti-Submarine Warfare Shallow Water Crafts (ASW SWC), built by Cochin Shipyard. First Ship: INS Mahe." },
+  { q: "INS Sanshodhak belongs to which project?", h: "आईएनएस संशोधक किस परियोजना से संबंधित है?", opts: ["Project 17A","Survey Vessel (Large) Project","Project 75","Project 15B"], ans: 1, cat: "Defence", exp: "INS Sanshodhak is the 4th and Final Ship under the Survey Vessel (Large) Project. Built by Garden Reach Shipbuilders & Engineers (Kolkata). Role: Hydrographic Survey & Navigation support." },
+  { q: "INS Dunagiri belongs to which project?", h: "आईएनएस दुनागिरी किस परियोजना से संबंधित है?", opts: ["Project 15B","Project 75","Project 17A","Project 28"], ans: 2, cat: "Defence", exp: "INS Dunagiri is part of Project 17A (Nilgiri-Class Stealth Frigates), built by GRSE Kolkata. Under Project 17A, 7 Advanced Guided Missile Frigates are being built." },
+  { q: "The Insolvency and Bankruptcy Code was originally enacted in which year?", h: "दिवाला और दिवालियापन संहिता किस वर्ष लागू हुई?", opts: ["2016","2014","2018","2012"], ans: 0, cat: "Bill", exp: "Parliament recently passed the Insolvency and Bankruptcy Code (Amendment) Bill 2026, amending the original IBC 2016. It was based on recommendations of T.K. Vishwanathan's committee and is regulated by IBBI." },
+  { q: "Which Space Agency launched the PACE Mission to study Oceans and Atmosphere?", h: "PACE मिशन किस अंतरिक्ष एजेंसी ने लॉन्च किया?", opts: ["ISRO","NASA","ESA","JAXA"], ans: 1, cat: "Space", exp: "PACE (Plankton, Aerosol, Cloud, ocean Ecosystem) is a NASA Earth-observing satellite mission launched in 2024. In news: PACE satellite can now detect nitrogen dioxide (NO₂) air pollution." },
+  { q: "When was PM Vishwakarma Scheme launched?", h: "पीएम विश्वकर्मा योजना कब शुरू की गई थी?", opts: ["2023","2024","2025","2017"], ans: 0, cat: "Central Scheme", exp: "PM Vishwakarma Scheme was launched by PM Modi on 17 September 2023. Its aim is to provide financial support and skill training to traditional artisans. Recently, 2,500 artisans were trained in AI tools." },
+  { q: "Which bank became India's Largest Urban Co-operative Bank in FY 2025-26?", h: "भारत का सबसे बड़ा अर्बन को-ऑपरेटिव बैंक कौन सा बना?", opts: ["Cosmos Bank","Saraswat Co-operative Bank","Shamrao Vithal Bank","Bharat Co-operative Bank"], ans: 1, cat: "Banking", exp: "Saraswat Co-operative Bank became India's Largest UCB with total business crossing ₹1 Lakh Crore. Headquarters: Mumbai." },
+  { q: "Which award is known as the 'Green Nobel Prize'?", h: "किस पुरस्कार को 'ग्रीन नोबेल पुरस्कार' के रूप में जाना जाता है?", opts: ["Ramon Magsaysay Award","Goldman Environmental Prize","Right Livelihood Award","Blue Planet Prize"], ans: 1, cat: "Award", exp: "Goldman Environmental Prize is known as the 'Green Nobel Award' with a prize of $2 Lakhs. 2026 winners: 6 Women Environmental Activists including Iroro Tanshi (Nigeria), Borim Kim (South Korea), Sarah Finch (UK), and others." },
+  { q: "Which organization developed the AI-powered 'Prajna' system?", h: "किस संगठन ने AI-संचालित 'प्रज्ञा' प्रणाली विकसित की?", opts: ["ISRO","BHEL","DRDO","BEL"], ans: 2, cat: "Sci-Tech", exp: "DRDO (Defence Research and Development Organisation), through its Centre for Artificial Intelligence and Robotics (CAIR), developed 'Prajna' — an indigenous AI-powered satellite intelligence system. Handed to Home Ministry to boost internal security." },
+  { q: "India's First Petroglyph Conservation Park will be established in which region?", h: "भारत का पहला पेट्रोग्लिफ संरक्षण पार्क कहाँ स्थापित होगा?", opts: ["Rajasthan","Gujarat","Odisha","Ladakh"], ans: 3, cat: "First", exp: "India's First Petroglyph (Ancient Rock Carvings) Conservation Park will be at Sindhu Ghat, Leh, Ladakh. Foundation stone was laid by LG of Ladakh, Vinai Kumar Saxena." },
+  { q: "Which became India's first Water-Neutral Railway Depot?", h: "जो भारत का पहला वाटर-न्यूट्रल रेलवे डिपो बन गया?", opts: ["Kankaria Railway Depot","Shakur Basti Depot","Howrah Depot","Perambur Depot"], ans: 0, cat: "First", exp: "Kankaria Railway Depot in Ahmedabad, Gujarat became India's First Water-Neutral Railway Depot. It saves nearly 1.6 Lakh Litres of Water Daily." },
+  { q: "Pradhan Mantri Mudra Yojana was launched in which year?", h: "प्रधानमंत्री मुद्रा योजना किस वर्ष शुरू की गई थी?", opts: ["2012","2013","2015","2017"], ans: 2, cat: "Central Scheme", exp: "PM Mudra Yojana was launched on 8 April 2015. It provides loans up to ₹20 Lakh to non-corporate & non-farm small/micro enterprises. Loan types: Shishu (₹50K↓), Kishor (₹50K-5L), Tarun (₹5-10L), Tarun+ (up to ₹20L). Recently completed 11 years." },
+  { q: "Which country became India's top trading partner in FY 2025-26?", h: "FY 2025-26 में कौन सा देश भारत का शीर्ष व्यापारिक भागीदार बना?", opts: ["China","United States","Russia","UAE"], ans: 0, cat: "Economy", exp: "China became India's top trading partner in FY 2025-26 (Export: $19.47B, Import: $131.63B — Trade Deficit). USA ranked 2nd (Export: $87.3B, Import: $52.9B — Trade Surplus for India)." },
+  { q: "How many total medals did India win at the 2026 Asian Wrestling Championships?", h: "2026 एशियाई कुश्ती चैंपियनशिप में भारत ने कुल कितने पदक जीते?", opts: ["17","14","21","10"], ans: 0, cat: "Sports", exp: "India won 17 medals (2 Gold, 7 Silver, 8 Bronze) at the 2026 Asian Wrestling Championships held in Bishkek, Kyrgyzstan. India ranked 5th. Iran topped the medal table. Gold medalists: Sujeet Kalkal (65kg) and Abhimanyou Mandwal (70kg)." },
+  { q: "EX-DUSTLIK 2026 has been conducted by India and which country?", h: "EX-DUSTLIK 2026 का संचालन भारत और किस देश द्वारा किया गया है?", opts: ["Russia","Oman","Uzbekistan","Maldives"], ans: 2, cat: "Exercise", exp: "EX-DUSTLIK is a Joint Military Exercise between India and Uzbekistan. The 2026 edition is its 7th edition, held at Gurumsaray Field Training Area, Namangam, Uzbekistan." },
+  { q: "Asha Bhosle, recently passed away, was famous for which field?", h: "आशा भोसले किस क्षेत्र के लिए प्रसिद्ध थीं?", opts: ["Singing","Acting","Sports","Politics"], ans: 0, cat: "Passed Away", exp: "Asha Bhosle was a legendary Playback Singer of India, sister of Lata Mangeshkar. She received Padma Vibhushan (2008), Padma Shri (2000), and Dadasaheb Phalke Award (2000)." },
+  { q: "Exercise Cyclone-IV has been conducted by India and which country?", h: "अभ्यास साइक्लोन-2026 का आयोजन IND और किस देश द्वारा किया गया है?", opts: ["France","Turkey","Egypt","Indonesia"], ans: 2, cat: "Exercise", exp: "Cyclone-2026 is the 4th Edition of the joint military exercise between India and Egypt, held at Anshas, Egypt." },
+  { q: "Who became the First Quadruple Amputee to win an International Gold in Para Archery?", h: "पैरा आर्चरी में अंतरराष्ट्रीय स्वर्ण जीतने वाले पहले क्वाड्रपल एम्प्यूटी कौन बने?", opts: ["Payal Nag","Sheetal Devi","Deepa Malik","Avani Lekhara"], ans: 0, cat: "Sports", exp: "Payal Nag, an Indian para archer from Odisha, became the First Quadruple Amputee to win an International Gold in Para Archery — at the World Archery Para Series in Bangkok, beating Sheetal Devi." },
+  { q: "Who became the first fast bowler to take 200 IPL wickets?", h: "आईपीएल में 200 विकेट लेने वाले पहले तेज गेंदबाज कौन बने?", opts: ["Bhuvneshwar Kumar","Jasprit Bumrah","Mohammed Shami","Umesh Yadav"], ans: 0, cat: "Sports", exp: "Bhuvneshwar Kumar became the first fast bowler to take 200 IPL wickets." },
+  { q: "Which port emerged as the top cargo handling port in India recently?", h: "हाल ही में कौन सा बंदरगाह भारत में शीर्ष कार्गो हैंडलिंग बंदरगाह के रूप में उभरा है?", opts: ["Paradip Port Authority","JNPT","Deendayal Port Authority","Chennai Port"], ans: 2, cat: "Economy", exp: "Deendayal Port Authority (Gujarat) handled 160.11 MT cargo in FY2025-26, topping all Indian ports. Overall, major Indian ports handled over 915 million tonnes. Paradip Port (Odisha) ranked 2nd at 156.45 MT." },
+  { q: "Which country ranks 3rd in Renewable Energy Capacity?", h: "नवीकरणीय ऊर्जा क्षमता में कौन सा देश 3rd स्थान पर है?", opts: ["China","USA","India","Germany"], ans: 2, cat: "Index", exp: "According to IRENA, India ranks 3rd globally in Renewable Energy Capacity with 250.52 GW installed. 1st: China (2258.02 GW), 2nd: United States (467.92 GW)." },
+  { q: "Who became the Vice Chief of Army Staff in 2026?", h: "2026 में सेना के उप प्रमुख कौन बने?", opts: ["Dhiraj Seth","Upendra Dwivedi","Manoj Pande","Anil Chauhan"], ans: 0, cat: "Appointment", exp: "Lt General Dhiraj Seth became the Vice Chief of Army Staff in 2026. Chief of Army Staff: Upendra Dwivedi." },
+  { q: "India's First Quantum Computing Facility has been launched in which city?", h: "भारत की पहली क्वांटम कंप्यूटिंग सुविधा किस शहर में लॉन्च की गई?", opts: ["Amaravati","Bengaluru","Hyderabad","Chennai"], ans: 0, cat: "Sci-Tech", exp: "India's First Quantum Computing Facility was launched in Amaravati, Andhra Pradesh, as part of the Amaravati Quantum Valley (AQV) project." },
+  { q: "Exercise PRAGATI 2026 will be held in which state?", h: "अभ्यास प्रगति 2026 किस राज्य में आयोजित किया जाएगा?", opts: ["Meghalaya","Assam","Sikkim","Nagaland"], ans: 0, cat: "Exercise", exp: "Exercise PRAGATI 2026 (Partnership of Regional Armies for Growth and Transformation in the Indian Ocean Region) is a multilateral military exercise. First edition with 11 nations, hosted by Indian Army at Umroi, Meghalaya." },
+  { q: "When is World Malaria Day celebrated?", h: "विश्व मलेरिया दिवस कब मनाया जाता है?", opts: ["25th April","26th April","24th April","23rd April"], ans: 0, cat: "Days & Themes", exp: "World Malaria Day is celebrated on 25th April. Theme 2026: 'Driven to End Malaria: Now We Can. Now We Must.' Malaria is caused by Plasmodium Parasites through the bite of Female Anopheles Mosquito. India aims to eliminate malaria by 2030." },
+  { q: "Where was the 2026 SCO Defence Ministers' Meeting held?", h: "2026 SCO रक्षा मंत्रियों की बैठक कहाँ आयोजित की गई थी?", opts: ["Bishkek","Astana","Tashkent","Moscow"], ans: 0, cat: "Summit", exp: "The 2026 SCO Defence Ministers' Meeting was held in Bishkek, Kyrgyzstan. India was represented by Defence Minister Rajnath Singh. SCO has 10 members including Belarus as the newest member." },
+  { q: "World Liver Day is observed on which date?", h: "विश्व यकृत दिवस किस तारीख को मनाया जाता है?", opts: ["19 April","7 April","10 April","5 June"], ans: 0, cat: "Days & Themes", exp: "World Liver Day is observed on 19 April. Theme 2026: 'Solid Habits, Strong Liver'. The Liver is the largest gland in the human body." },
+  { q: "When is Ambedkar Jayanti celebrated every year?", h: "हर साल अंबेडकर जयंती कब मनाया जाता है?", opts: ["14 April","15 April","16 March","19 March"], ans: 0, cat: "Days & Themes", exp: "Dr. Bhim Rao Ambedkar Jayanti is on 14 April (2026 was his 136th Anniversary). Born: 14 April 1891 in Mhow, MP. He was the Father of Indian Constitution. His book 'The Problem of the Rupee' led to creation of RBI. Bharat Ratna: 1990." },
+  { q: "Who won the Femina Miss India World 2026 title?", h: "फेमिना मिस इंडिया वर्ल्ड 2026 का खिताब किसने जीता?", opts: ["Nandini Gupta","Sadhvi Satish Sail","Priyanka Kumari","Manasa Varanasi"], ans: 1, cat: "Award", exp: "Sadhvi Satish Sail from Goa won the Femina Miss India World 2026 title." },
+  { q: "What is the current Repo Rate as fixed by the RBI (April 2026)?", h: "आरबीआई द्वारा तय की गई वर्तमान रेपो दर क्या है?", opts: ["5.5%","5.25%","6.6%","6.7%"], ans: 1, cat: "Banking", exp: "RBI Monetary Policy Committee reduced the Repo Rate to 5.25%. Reverse Repo Rate: 3.35%, Bank Rate & MSF: 5.50%, CRR: 3%, SLR: 18%. Repo Rate is used to control inflation." },
+  { q: "9th Indian Ocean Conference 2026 was held in which country?", h: "हिंद महासागर सम्मेलन 2026 किस देश में आयोजित किया गया था?", opts: ["Sri Lanka","Mauritius","Maldives","Indonesia"], ans: 1, cat: "Summit", exp: "The 9th Indian Ocean Conference 2026 was held at Port Louis, Mauritius. Theme: 'Collective Stewardship for Indian Ocean Governance'. India was represented by External Affairs Minister Dr. S. Jaishankar." },
+  { q: "Who became India's 95th Chess Grandmaster?", h: "भारत के 95वें शतरंज ग्रैंडमास्टर कौन बने?", opts: ["Pranav Anand","Aronyak Ghosh","Nihal Sarin","R Praggnanandhaa"], ans: 1, cat: "Sports", exp: "Aronyak Ghosh from Kolkata, West Bengal became India's 95th Chess Grandmaster." },
+  { q: "Who became the First Indian Woman to win the FIDE Women's Candidates Tournament?", h: "FIDE महिला कैंडिडेट्स टूर्नामेंट जीतने वाली पहली भारतीय महिला कौन बनी?", opts: ["R Vaishali","Koneru Humpy","Divya Deshmukh","Harika Dronavalli"], ans: 0, cat: "Sports", exp: "Vaishali Rameshbabu, an Indian chess grandmaster from Tamil Nadu, became the first Indian woman to win the FIDE Women's Candidates Tournament." },
+  { q: "According to IMF World Economic Outlook April 2026, what is India's rank in the Global Economy?", h: "IMF के अनुसार वैश्विक अर्थव्यवस्था में भारत का स्थान क्या है?", opts: ["4th","6th","8th","10th"], ans: 1, cat: "Economy", exp: "According to IMF World Economic Outlook April 2026, India ranks 6th in the global economy with Nominal GDP estimated at $4.19 Trillion. Top 5: US, China, Germany, Japan, UK." },
+  { q: "According to SIPRI, what was India's global rank in Defence Spending in 2025?", h: "SIPRI के अनुसार 2025 में रक्षा खर्च में भारत का वैश्विक रैंक क्या था?", opts: ["3rd","5th","7th","10th"], ans: 1, cat: "Index", exp: "According to SIPRI Report 2026, India ranked 5th in military spending in 2025 with $92.1 Billion. Top 5: US, China, Russia, Germany, India." },
+  { q: "Who became India's First Transgender Cricket Umpire?", h: "भारत के पहले ट्रांसजेंडर क्रिकेट अंपायर कौन बने?", opts: ["Jhulan Goswami","Rithika Sri","Mithali Raj","Harmanpreet Kaur"], ans: 1, cat: "First", exp: "Rithika Sri from Tamil Nadu became India's First Transgender Cricket Umpire." },
+  { q: "Which state launched the CM-INSPIRE Scheme for UPSC aspirants?", h: "किस राज्य ने यूपीएससी उम्मीदवारों के लिए सीएम-इंस्पायर योजना शुरू की?", opts: ["Meghalaya","Assam","Sikkim","Nagaland"], ans: 0, cat: "State Scheme", exp: "Meghalaya launched the CM-INSPIRE Scheme for UPSC students. Financial support: ₹50,000 for clearing Prelims, ₹1 Lakh for clearing Mains." },
+  { q: "Who won the Men's Single Title at Monte Carlo Masters 2026?", h: "मोंटेकार्लो मास्टर्स 2026 में पुरुषों का एकल खिताब किसने जीता?", opts: ["Carlos Alcaraz","Jannik Sinner","Lorenzo Musetti","Novak Djokovic"], ans: 1, cat: "Sports", exp: "Jannik Sinner won the Men's Single Title at Monte Carlo Masters 2026, defeating Carlos Alcaraz." },
+  { q: "When is Civil Service Day celebrated?", h: "सिविल सेवा दिवस कब मनाया जाता है?", opts: ["20 April","21 April","18 April","19 April"], ans: 1, cat: "Days & Themes", exp: "Civil Service Day is celebrated on 21 April. On 21 April 1947, India's 1st Home Minister Sardar Vallabhbhai Patel addressed newly appointed Administrative Service Officers. First time celebrated in 2006." },
+  { q: "Who became India's First Openly LGBTQ+ MP (Rajya Sabha)?", h: "भारत का पहला खुले तौर पर LGBTQ+ सांसद (राज्यसभा) कौन बना?", opts: ["Shabnam Mausi","Menaka Guruswamy","Madhu Kinnar","Gauri Sawant"], ans: 1, cat: "First", exp: "Menaka Guruswamy became India's First Openly LGBTQ+ MP (Rajya Sabha), representing West Bengal from Trinamool Congress (TMC)." },
+  { q: "Which state was declared Naxal-Free after the surrender of 42 CPI (Maoist) cadres in 2026?", h: "2026 में किस राज्य को नक्सल मुक्त घोषित किया गया?", opts: ["Chhattisgarh","Jharkhand","Telangana","Odisha"], ans: 2, cat: "National", exp: "Telangana was declared Naxal-Free after the surrender of 42 cadres of the Communist Party of India (Maoist) in 2026." }
+];
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+let currentQ = 0;
+let answers = new Array(questions.length).fill(null); // null = unattempted, 0/1 = correct/incorrect index
+let userChoices = new Array(questions.length).fill(null);
+let timerSec = 0;
+let timerInterval;
+
+const TOTAL = questions.length;
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+function init() {
+  answers = new Array(TOTAL).fill(null);
+  userChoices = new Array(TOTAL).fill(null);
+  currentQ = 0;
+  timerSec = 0;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timerSec++;
+    const m = String(Math.floor(timerSec/60)).padStart(2,'0');
+    const s = String(timerSec%60).padStart(2,'0');
+    document.getElementById('timerDisplay').textContent = `⏱ ${m}:${s}`;
+  }, 1000);
+
+  buildQNav();
+  renderQuestion();
+  updateScoreboard();
+  document.getElementById('resultsScreen').classList.remove('show');
+  document.getElementById('questionWrapper').style.display = '';
+  document.getElementById('navBar').style.display = '';
+}
+
+/* ══════════════════════════════════════════
+   RENDER QUESTION
+══════════════════════════════════════════ */
+function renderQuestion() {
+  const q = questions[currentQ];
+  const attempted = answers[currentQ] !== null;
+  const userChoice = userChoices[currentQ];
+
+  const optLetters = ['A','B','C','D'];
+  let optsHTML = '';
+  q.opts.forEach((opt, i) => {
+    let cls = 'option-btn';
+    let icon = '';
+    if (attempted) {
+      if (i === q.ans) { cls += ' correct-opt'; icon = '<span class="result-icon">✔</span>'; }
+      else if (i === userChoice && userChoice !== q.ans) { cls += ' incorrect-opt'; icon = '<span class="result-icon">✘</span>'; }
+    }
+    optsHTML += `
+      <button class="${cls}" onclick="selectAnswer(${i})" ${attempted ? 'disabled' : ''}>
+        <span class="option-key">${optLetters[i]}</span>
+        <span>${opt}</span>
+        ${icon}
+      </button>`;
+  });
+
+  const expDisplay = attempted ? 'show' : '';
+  const html = `
+    <div class="question-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+        <span class="q-category">${q.cat}</span>
+      </div>
+      <div class="q-top">
+        <div class="q-number">Q ${currentQ+1}</div>
+        <div>
+          <div class="q-text">${q.q}</div>
+          ${q.h ? `<div class="q-hindi">${q.h}</div>` : ''}
+        </div>
+      </div>
+      <div class="options-grid">${optsHTML}</div>
+      <div class="explanation-box ${expDisplay}">
+        💡 <strong>Explanation:</strong> ${q.exp}
+      </div>
+    </div>`;
+
+  document.getElementById('questionWrapper').innerHTML = html;
+
+  // Update nav
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('qCounterPill').textContent = `Q ${currentQ+1} / ${TOTAL}`;
+  if (currentQ === TOTAL - 1) {
+    document.getElementById('nextBtn').textContent = 'Submit Test ✓';
+    document.getElementById('nextBtn').classList.add('primary');
+  } else {
+    document.getElementById('nextBtn').textContent = 'Next ▶';
+    document.getElementById('nextBtn').classList.remove('primary');
+  }
+
+  updateQNav();
+}
+
+/* ══════════════════════════════════════════
+   SELECT ANSWER
+══════════════════════════════════════════ */
+function selectAnswer(i) {
+  if (answers[currentQ] !== null) return;
+  userChoices[currentQ] = i;
+  answers[currentQ] = (i === questions[currentQ].ans) ? 'correct' : 'incorrect';
+  updateScoreboard();
+  renderQuestion();
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+function navigate(dir) {
+  if (dir === 1 && currentQ === TOTAL - 1) {
+    showResults();
+    return;
+  }
+  currentQ = Math.max(0, Math.min(TOTAL - 1, currentQ + dir));
+  renderQuestion();
+}
+
+function goToQuestion(idx) {
+  currentQ = idx;
+  renderQuestion();
+}
+
+/* ══════════════════════════════════════════
+   SCOREBOARD
+══════════════════════════════════════════ */
+function updateScoreboard() {
+  const attempted = answers.filter(a => a !== null).length;
+  const correct = answers.filter(a => a === 'correct').length;
+  const incorrect = answers.filter(a => a === 'incorrect').length;
+  const remaining = TOTAL - attempted;
+  const pct = Math.round((attempted / TOTAL) * 100);
+
+  document.getElementById('sTotal').textContent = TOTAL;
+  document.getElementById('sAttempted').textContent = attempted;
+  document.getElementById('sCorrect').textContent = correct;
+  document.getElementById('sIncorrect').textContent = incorrect;
+  document.getElementById('sRemaining').textContent = remaining;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+/* ══════════════════════════════════════════
+   QUESTION NAVIGATOR
+══════════════════════════════════════════ */
+function buildQNav() {
+  const grid = document.getElementById('qnavGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'qnav-btn';
+    btn.textContent = i + 1;
+    btn.onclick = () => goToQuestion(i);
+    btn.id = `qnav-${i}`;
+    grid.appendChild(btn);
+  }
+}
+
+function updateQNav() {
+  for (let i = 0; i < TOTAL; i++) {
+    const btn = document.getElementById(`qnav-${i}`);
+    if (!btn) continue;
+    btn.className = 'qnav-btn';
+    if (i === currentQ) btn.classList.add('current');
+    else if (answers[i] === 'correct') btn.classList.add('correct');
+    else if (answers[i] === 'incorrect') btn.classList.add('incorrect');
+  }
+}
+
+/* ══════════════════════════════════════════
+   RESULTS
+══════════════════════════════════════════ */
+function showResults() {
+  clearInterval(timerInterval);
+  const correct = answers.filter(a => a === 'correct').length;
+  const incorrect = answers.filter(a => a === 'incorrect').length;
+  const skipped = answers.filter(a => a === null).length;
+  const pct = Math.round((correct / TOTAL) * 100);
+
+  document.getElementById('questionWrapper').style.display = 'none';
+  document.getElementById('navBar').style.display = 'none';
+
+  const rs = document.getElementById('resultsScreen');
+  rs.classList.add('show');
+  document.getElementById('scoreCircle').style.setProperty('--pct', pct);
+  document.getElementById('resultPct').textContent = pct + '%';
+  document.getElementById('rTotal').textContent = TOTAL;
+  document.getElementById('rCorrect').textContent = correct;
+  document.getElementById('rIncorrect').textContent = incorrect;
+  document.getElementById('rSkipped').textContent = skipped;
+
+  // Grade message
+  let grade = pct >= 80 ? '🏆 Excellent!' : pct >= 60 ? '👍 Good Performance!' : pct >= 40 ? '📚 Needs Improvement' : '💪 Keep Practicing!';
+  rs.querySelector('.result-title').textContent = grade;
+}
+
+function restartTest() {
+  init();
+}
+
+/* ══════════════════════════════════════════
+   VISITOR COUNTER (hits.seeyoufarm.com)
+══════════════════════════════════════════ */
+(function loadVisitor() {
+  const badge = document.getElementById('visitorCount');
+  // Using hits.seeyoufarm.com counter
+  const counterId = 'indologus-april2026-mock';
+  const url = `https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Findologus-mock-test.com%2F${counterId}&count_bg=%230D1B2A&title_bg=%23F0A500&icon=&icon_color=%23E7E7E7&title=Visitors&edge_flat=false`;
+
+  // Fetch the SVG and extract the count
+  fetch(url)
+    .then(r => r.text())
+    .then(svg => {
+      // Parse count from SVG text content
+      const matches = svg.match(/>(\d[\d,]*)</g);
+      if (matches && matches.length >= 2) {
+        const countText = matches[matches.length - 1].replace(/[><]/g, '').replace(/,/g, '');
+        badge.textContent = parseInt(countText).toLocaleString();
+      } else {
+        badge.textContent = '...';
+      }
+    })
+    .catch(() => {
+      // Fallback: show a simulated count using localStorage
+      let count = parseInt(localStorage.getItem('va_indologus') || '1000') + 1;
+      localStorage.setItem('va_indologus', count);
+      badge.textContent = count.toLocaleString() + '+';
+    });
+})();
+
+/* START */
+init();
+</script>
+</body>
+</html>
